@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -55,7 +56,8 @@ public final class Serveur {
     }
 
     private static boolean libre(ServerPlayer j) {
-        return j.isCreative() || j.isSpectator();
+        GameType mode = j.gameMode.getGameModeForPlayer();
+        return mode == GameType.CREATIVE || mode == GameType.SPECTATOR;
     }
 
     static Vec3 bloquer(Entity e, AABB boite, Vec3 m) {
