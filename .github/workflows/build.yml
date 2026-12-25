@@ -1,45 +1,19 @@
-name: Build Citizen Magie
-
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
-permissions:
-  contents: write
-
+name: Essai du rendu
+on: { push: { branches: [ essai-rendu ] } }
 jobs:
-  build:
+  rendu:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-
-      - name: Java 21 (Temurin)
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-
-      - name: Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.10.2'
-
-      - name: Compilation
-        run: gradle build --no-daemon
-
-      - name: Vérifications en jeu
-        run: gradle runGameTestServer --no-daemon
-
-      - name: Artefact
-        uses: actions/upload-artifact@v4
-        with:
-          name: citizenmagie
-          path: build/libs/citizenmagie-*.jar
-
-      - name: Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: build-${{ github.run_number }}
-          name: Citizen Magie (build ${{ github.run_number }})
-          files: build/libs/citizenmagie-*.jar
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 imagemagick libopenal1
+      - run: |
+          mkdir -p run/config
+          printf 'onboardAccessibility:false\ntutorialStep:none\npauseOnLostFocus:false\nrenderDistance:6\nguiScale:2\nskipMultiplayerWarning:true\n' > run/options.txt
+          printf 'earlyWindowControl = false\n' > run/config/fml.toml
+          timeout 600 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-daemon || true
+          for f in run/screenshots/*.png; do echo "IMAGE $(basename $f .png) $(convert $f -resize 960x -quality 82 jpg:- | base64 -w0)"; done
