@@ -1,0 +1,51 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "citizenmagie"
+version = "1.0.0"
+displayName = "Citizen Magie"
+authors = "Ishawakiii"
+description = '''
+Barrières magiques, dômes, cercles rituels et runes gravées, posés sur une sélection WorldEdit.
+Le staff choisit qui peut passer : tout le monde, une faction ou une mancie.
+'''
+
+[[mixins]]
+config = "citizenmagie.mixins.json"
+
+[[dependencies.citizenmagie]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.215,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.citizenmagie]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.citizenmagie]]
+modId = "worldedit"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "SERVER"
+
+[[dependencies.citizenmagie]]
+modId = "citizenfactions"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.citizenmagie]]
+modId = "citizenmancie"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"

@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "fr.citizen.magie.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["EntityMixin"],
+  "injectors": {"defaultRequire": 0}
+}
